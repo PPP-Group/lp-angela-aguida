@@ -15,14 +15,21 @@
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
+/* O recuo lateral tem de existir duas vezes: uma como padding, que empurra as
+   fotos para dentro da coluna de leitura, e outra como scroll-padding, que
+   move o ponto de encaixe junto. Sem a segunda, o encaixe obrigatório cola a
+   primeira foto na borda da tira e a tira já abre rolada, com a foto cortada. */
 .galeria__tira {
+  --galeria-recuo: max(1.25rem, calc((100vw - var(--largura-max)) / 2));
+
   display: flex;
   gap: 1rem;
   margin: 0;
-  padding: 0 max(1.25rem, calc((100vw - var(--largura-max)) / 2)) 1rem;
+  padding: 0 var(--galeria-recuo) 1rem;
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--galeria-recuo);
   scrollbar-width: thin;
   scrollbar-color: var(--color-cruz) var(--color-papel-fundo);
 }
