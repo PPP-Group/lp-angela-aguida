@@ -1,0 +1,81 @@
+/* ============================================================================
+   É PRA JÁ (propostas)
+   ----------------------------------------------------------------------------
+   Painel azul de novo, e de propósito: a página já ensinou que azul é onde ela
+   fala sério. Promessa em painel de grito seria promessa de campanha; promessa
+   no painel das provas é continuação de trabalho.
+   ========================================================================== */
+
+.propostas {
+  background: var(--grad-noite);
+  color: #fff;
+}
+
+.propostas__cabeca {
+  max-width: 48rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Três colunas, como os números: são seis compromissos, e `auto-fit` fazia
+   quatro na primeira fileira e duas soltas na segunda. */
+.propostas__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 64rem) {
+  .propostas__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .propostas__grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.propostas__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  border: 2px solid color-mix(in srgb, #fff 26%, transparent);
+  border-radius: var(--raio);
+  background: color-mix(in srgb, #fff 8%, transparent);
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.propostas__item:hover {
+  border-color: var(--color-magenta);
+  background: color-mix(in srgb, #fff 13%, transparent);
+}
+
+.propostas__titulo {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  color: #fff;
+}
+
+.propostas__texto {
+  margin: 0 0 1.3rem;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: var(--color-claro-fraco);
+}
+
+/* A linha de lastro. Fica no rodapé do cartão, alinhada por baixo em todos os
+   cartões da fileira, porque é ela que se compara de um para o outro. */
+.propostas__base {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  border-top: 2px solid color-mix(in srgb, #fff 22%, transparent);
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-magenta-claro);
+}

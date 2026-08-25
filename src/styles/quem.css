@@ -1,0 +1,113 @@
+/* ============================================================================
+   QUEM É
+   ========================================================================== */
+
+.quem {
+  background: var(--color-papel);
+}
+
+.quem__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.quem__prosa {
+  margin-top: 2rem;
+}
+
+.quem__prosa p {
+  font-size: var(--text-corpo);
+  line-height: 1.68;
+}
+
+/* A primeira frase entra em corpo maior: é o gancho, e é a única linha que
+   muita gente vai ler inteira. Em Montserrat, não em Saveur — a Saveur é
+   unicase (as minúsculas são desenhadas como maiúsculas), então parágrafo
+   nela sairia gritado. */
+.quem__prosa p:first-child {
+  font-size: var(--text-medio);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-azul);
+}
+
+.quem__lado {
+  position: sticky;
+  top: calc(var(--nav-altura) + 2rem);
+}
+
+/* A chapa magenta sai de trás do retrato, deslocada — é o mesmo gesto das
+   letras do logotipo, agora emoldurando a foto. O retrato fica intacto: em
+   página de candidata, o rosto é informação, não textura. */
+.quem__foto {
+  position: relative;
+  margin: 0 0 1.5rem;
+  isolation: isolate;
+}
+
+.quem__foto::before {
+  content: '';
+  position: absolute;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  z-index: -1;
+  border-radius: var(--raio);
+  background: var(--grad-marca);
+}
+
+.quem__foto img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+}
+
+.quem__ficha {
+  margin: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.quem__ficha-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 2px solid var(--color-papel-borda);
+}
+
+.quem__ficha-item dt {
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-cruz);
+}
+
+.quem__ficha-item dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--color-azul);
+}
+
+@media (max-width: 62rem) {
+  .quem__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .quem__lado {
+    position: static;
+  }
+
+  .quem__foto {
+    max-width: 22rem;
+  }
+
+  .quem__ficha-item dd {
+    text-align: left;
+  }
+}

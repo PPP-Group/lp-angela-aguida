@@ -1,0 +1,62 @@
+/* ============================================================================
+   APOIAR
+   ----------------------------------------------------------------------------
+   Painel magenta de fecho. Três ações, e nenhuma delas pede dado de ninguém:
+   uma landing de campanha que abre formulário perde a pessoa na hora.
+   ========================================================================== */
+
+/* Mesma razão do TEAMARR: painel com parágrafo pede o tom do cruzamento. */
+.apoiar {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-cruz);
+  color: #fff;
+}
+
+.apoiar__cabeca {
+  max-width: 46rem;
+  margin-bottom: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.apoiar__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apoiar__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  border: 2px solid color-mix(in srgb, #fff 42%, transparent);
+  border-radius: var(--raio);
+  background: color-mix(in srgb, #fff 12%, transparent);
+}
+
+.apoiar__cartao h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  color: #fff;
+}
+
+.apoiar__cartao p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, #fff 92%, transparent);
+}
+
+.apoiar__cartao .botao {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 30rem) {
+  .apoiar__cartao .botao {
+    align-self: stretch;
+  }
+}

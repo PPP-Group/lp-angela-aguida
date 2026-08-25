@@ -1,0 +1,203 @@
+/* ============================================================================
+   HERÓI
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Respiro curto sob a barra: cada pixel poupado aqui vira altura de retrato
+     sem empurrar a tira do número para longe da dobra. */
+  padding-top: calc(var(--nav-altura) + clamp(1rem, 2.5vw, 2.25rem));
+  background: var(--grad-papel);
+}
+
+.hero__interior {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.hero__coluna {
+  padding-bottom: clamp(1rem, 4vw, 3.5rem);
+}
+
+.hero__marca {
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+/* ---------- O grito ----------
+   Cada linha é um bloco próprio para poder ganhar o eco da sobreposição sem
+   que ele vaze para a linha de baixo. */
+/* Corpo menor que o `--text-cartaz` geral de propósito: com o cartaz cheio,
+   a tira do número caía inteira abaixo da dobra — e o número é a única coisa
+   que esta página precisa que alguém leve embora. */
+.hero__grito {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--color-magenta);
+}
+
+.hero__linha {
+  animation: hero-sobe 0.8s var(--ease-saida) backwards;
+  animation-delay: var(--atraso, 0s);
+}
+
+@keyframes hero-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.4em * var(--movimento)));
+  }
+}
+
+.hero__apoio {
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  max-width: 30rem;
+  font-size: var(--text-sub);
+  line-height: 1.55;
+  color: var(--color-tinta);
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.9rem;
+}
+
+/* ---------- Retrato ---------- */
+.hero__retrato {
+  position: relative;
+  margin: 0;
+  align-self: end;
+}
+
+/* O retrato manda na altura do herói inteiro. Sem teto, a foto (1305x1841)
+   esticava a primeira tela para mais de 1.100px e empurrava a tira do número
+   para fora da dobra.
+
+   O teto é a altura da janela menos a barra e um respiro curto. Cinco rem e
+   não dez: cada pixel poupado aqui vira retrato, e o limite foi manter a tira
+   do número espiando na dobra.
+
+   O retrato puxa para a esquerda da própria coluna, e não para a direita: à
+   direita ele ficava espremido contra a janela. O recuo curto à esquerda só
+   impede que ele encoste no grito. */
+.hero__retrato img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - var(--nav-altura) - 5rem);
+  height: auto;
+  margin-inline: clamp(1rem, 4vw, 5rem) auto;
+  filter: drop-shadow(0 2rem 3rem rgb(179 0 176 / 0.22));
+}
+
+
+/* ---------- A tira do número ----------
+   Cinco ladrilhos que encostam um no outro e se cruzam em multiply. O
+   cruzamento devolve o #B300B0 do logotipo sem que ninguém precise pintá-lo. */
+.hero__numero {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.6rem) 1rem clamp(1.6rem, 4vw, 2.8rem);
+  background: var(--color-azul);
+}
+
+.hero__numero-tira {
+  display: flex;
+  isolation: isolate;
+}
+
+.hero__digito {
+  display: grid;
+  place-items: center;
+  width: clamp(3.4rem, 12vw, 8.5rem);
+  aspect-ratio: 1;
+  margin-inline: clamp(-0.7rem, -2.2vw, -0.35rem);
+  border-radius: 26%;
+  background: var(--color-magenta);
+  mix-blend-mode: screen;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 5rem);
+  color: #fff;
+  animation: digito-entra 0.55s var(--ease-saida) backwards;
+  animation-delay: calc(0.5s + var(--ordem) * 0.09s);
+  transition: translate 0.25s var(--ease-saida);
+}
+
+.hero__digito:nth-child(even) {
+  background: var(--color-rosa);
+}
+
+.hero__numero:hover .hero__digito {
+  translate: 0 calc(-0.35rem * var(--movimento));
+}
+
+.hero__numero:hover .hero__digito:nth-child(even) {
+  translate: 0 calc(0.35rem * var(--movimento));
+}
+
+@keyframes digito-entra {
+  from {
+    opacity: 0;
+    transform: translateY(calc(1.4rem * var(--movimento))) scale(0.9);
+  }
+}
+
+.hero__numero-nota {
+  font-family: var(--font-texto);
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-claro-fraco);
+}
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 62rem) {
+  .hero__interior {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero__coluna {
+    padding-bottom: 0;
+  }
+
+  .hero__marca {
+    margin-bottom: 1.2rem;
+  }
+
+  .hero__retrato {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+    margin-top: -1rem;
+  }
+
+  .hero__retrato img {
+    width: 100%;
+    max-height: none;
+    margin-left: 0;
+  }
+
+  .hero__apoio {
+    max-width: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero__acoes .botao {
+    width: 100%;
+  }
+}

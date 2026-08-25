@@ -1,0 +1,160 @@
+/* ============================================================================
+   GALERIA
+   ----------------------------------------------------------------------------
+   Tira horizontal com encaixe. É a gramática do carrossel de rede social,
+   que metade do público já usa sem pensar, e a outra metade entende pela seta.
+   ========================================================================== */
+
+.galeria {
+  background: var(--color-papel);
+  overflow: hidden;
+}
+
+.galeria__cabeca {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.galeria__tira {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 max(1.25rem, calc((100vw - var(--largura-max)) / 2)) 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cruz) var(--color-papel-fundo);
+}
+
+.galeria__item {
+  flex: none;
+  width: clamp(15rem, 24vw, 20rem);
+  scroll-snap-align: start;
+}
+
+.galeria__botao {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--color-papel-fundo);
+  overflow: hidden;
+  text-align: left;
+  transition: translate 0.25s var(--ease-saida);
+}
+
+.galeria__botao:hover {
+  translate: 0 calc(-0.4rem * var(--movimento));
+}
+
+.galeria__botao img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.galeria__legenda {
+  display: block;
+  padding: 1rem 1.15rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-azul);
+}
+
+/* ---------- Lupa ---------- */
+.galeria__lupa {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.galeria__fundo {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgb(11 20 112 / 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.galeria__palco {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(30rem, 92vw);
+}
+
+.galeria__palco img {
+  width: 100%;
+  height: auto;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: var(--raio-pequeno);
+}
+
+.galeria__palco figcaption {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #fff;
+  text-align: center;
+}
+
+.galeria__seta,
+.galeria__fechar {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+
+.galeria__seta:hover,
+.galeria__fechar:hover {
+  background: var(--color-magenta);
+  border-color: var(--color-magenta);
+}
+
+.galeria__seta--antes {
+  left: clamp(0.5rem, 3vw, 2rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.galeria__seta--depois {
+  right: clamp(0.5rem, 3vw, 2rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.galeria__fechar {
+  top: clamp(0.5rem, 3vw, 2rem);
+  right: clamp(0.5rem, 3vw, 2rem);
+  font-size: 1.7rem;
+}
+
+@media (max-width: 40rem) {
+  .galeria__item {
+    width: 74vw;
+  }
+
+  .galeria__seta {
+    top: auto;
+    bottom: clamp(0.5rem, 3vw, 2rem);
+    translate: none;
+  }
+}

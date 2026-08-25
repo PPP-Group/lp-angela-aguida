@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   TOKENS · ÂNGELA ÁGUIDA PORTELLA 11120
+   ----------------------------------------------------------------------------
+   Origem: manual MARCA-ANGELA-AGUIDA.pdf (página PALETA DE CORES & TIPOGRAFIA)
+   e os vetores de idv.ai, que são a fonte mais fiel — o manual imprime os
+   hexadecimais da paleta, mas repete o mesmo código nas três amostras, e o
+   terceiro é visivelmente azul. Onde houve conflito, valeu o vetor.
+
+   A marca tem quatro cores, e a quarta é a mais importante para entender a
+   página inteira: onde duas letras do logotipo se cruzam, nasce o #B300B0.
+   A sobreposição não é enfeite, é o mecanismo da identidade — e por isso é
+   a gramática de toda a página. Painéis se sobrepõem, títulos se sobrepõem,
+   os dígitos do 11120 se sobrepõem.
+
+   Divisão de trabalho entre as cores:
+     magenta = o grito. Cartaz, número, chamada. Nunca texto corrido.
+     rosa    = o segundo plano do magenta. Só existe na sobreposição.
+     azul    = a voz. Todo o texto de leitura e o slogan são azuis.
+     papel   = o fundo. Rosa lavado, com a luz da campanha por trás.
+   ========================================================================== */
+
+@theme {
+  /* ---------- Cores oficiais ---------- */
+  --color-magenta: #fe00b0; /* protagonista */
+  --color-rosa: #dc00b0; /* segundo tom da marca */
+  --color-cruz: #b300b0; /* onde as duas se cruzam */
+  --color-azul: #0021b9; /* a voz */
+
+  /* ---------- A regra de contraste desta paleta ----------
+     Medido, não estimado:
+
+       branco sobre magenta #FE00B0 .... 3,60:1
+       branco sobre rosa    #DC00B0 .... 4,50:1  (no fio da navalha)
+       branco sobre cruz    #B300B0 .... 5,93:1
+       branco sobre azul    #0021B9 ... 10,95:1
+       magenta sobre papel  ........... 3,38:1
+       cruz sobre papel     ........... 5,57:1
+
+     O mínimo da WCAG AA é 4,5:1 para texto corrido e 3:1 para texto grande
+     (24px, ou 18,7px em negrito). Daí a divisão que vale na página inteira:
+
+       magenta  só em corpo de cartaz — chamada, número, faixa, contador.
+       cruz     sempre que a mesma cor precisar ter tamanho de texto: rótulo,
+                tarja, painel com parágrafo dentro.
+
+     Não é uma cor nova nem um desvio do manual: o #B300B0 é o tom que o
+     próprio logotipo produz onde as letras se cruzam. */
+
+  /* ---------- Derivados ----------
+     Só existem para garantir leitura. Todos saem dos quatro acima.
+
+     Sobre por que o texto corrido nunca é magenta: #FE00B0 em fundo branco
+     dá 3,6:1, que serve para título grande (o mínimo é 3:1) e reprova para
+     parágrafo (o mínimo é 4,5:1). O azul #0021B9 no papel dá 10,6:1. Então
+     magenta grita e azul fala — que, por acaso, é exatamente o que o manual
+     faz nos cartazes. */
+  --color-papel: #fff5fd; /* fundo de leitura, tirado do manual */
+  --color-papel-fundo: #ffe4f7; /* recuo: divisórias, campos, cartões */
+  --color-papel-borda: #ffc9ee;
+  --color-tinta: #0b1470; /* azul aprofundado: texto sobre papel */
+  --color-tinta-fraca: #5a5f96; /* texto secundário sobre papel */
+  --color-claro-fraco: #ffd0f0; /* texto secundário sobre magenta/azul */
+  /* O magenta puro sobre o azul dá 3,06:1 — passa em corpo de cartaz e
+     reprova em rótulo. Este é o mesmo magenta clareado até 4,89:1, para os
+     rótulos pequenos que precisam ser magenta sobre painel azul. */
+  --color-magenta-claro: #ff80d8;
+  --color-noite: #12005e; /* painel escuro do rodapé */
+
+  /* ---------- Tipografia ----------
+     As duas do manual, nada além delas.
+
+     Saveur Sans Round  o logotipo. Geométrica arredondada: firme sem ser
+                        dura. É a que faz a página parecer o cartaz.
+     Montserrat         texto corrido, rótulos e dados. */
+  --font-marca: 'Saveur Sans Round', 'Trebuchet MS', system-ui, sans-serif;
+  --font-texto: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* ---------- Escala ----------
+     O corpo assenta em 18px e não desce disso. Esta página precisa ser lida
+     sem esforço por quem tem 17 anos e chegou pelo Instagram e por quem tem
+     78 e abriu o link que o filho mandou no WhatsApp. */
+  --text-cartaz: clamp(3.4rem, 13vw, 10rem);
+  --text-mega: clamp(2.5rem, 6.6vw, 5.2rem);
+  --text-alt: clamp(2rem, 4.6vw, 3.4rem);
+  --text-medio: clamp(1.4rem, 2.4vw, 2rem);
+  --text-sub: clamp(1.15rem, 1.5vw, 1.35rem);
+  --text-corpo: clamp(1.0625rem, 0.45vw + 1rem, 1.2rem);
+  --text-mini: 0.875rem;
+
+  /* ---------- Ritmo ---------- */
+  --espaco-secao: clamp(4.5rem, 9vw, 8.5rem);
+  --largura-max: 84rem;
+  --largura-leitura: 40rem;
+  --raio: 1.75rem; /* o logotipo é arredondado; as caixas acompanham */
+  --raio-pequeno: 0.9rem;
+
+  /* ---------- Movimento ---------- */
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrada: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Gradientes ----------
+     A luz rosa que atravessa os cartazes da campanha, traduzida. */
+  --grad-papel: linear-gradient(168deg, #fff5fd 0%, #ffe9f8 46%, #ffd8f2 100%);
+  --grad-marca: linear-gradient(104deg, var(--color-magenta), var(--color-cruz));
+  --grad-noite: linear-gradient(104deg, var(--color-azul), #2a00a8);
+}
+
+:root {
+  /* O Nav mede a própria altura e sobrescreve. Vale só no primeiro quadro. */
+  --nav-altura: 4.75rem;
+  /* O modo calmo zera este multiplicador e toda a página para junto. */
+  --movimento: 1;
+}
+
+/* ============================================================================
+   FONTES
+   ----------------------------------------------------------------------------
+   Servidas do próprio domínio. A Saveur veio do pacote da identidade, já
+   reduzida aqui a latim + acentuação portuguesa (8 KB por peso). A Montserrat
+   é a variável do Google Fonts, subconjunto latino.
+
+   ⚠ Licença: a Saveur Sans Round chegou no pacote da campanha dentro de um zip
+   baixado de um agregador de fontes. É uma fonte comercial. Confirme a licença
+   web antes de publicar — se não houver, a substituição menos dolorosa é a
+   Poppins, que tem a mesma cintura geométrica arredondada.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Saveur Sans Round';
+  src: url('/fonts/Saveur-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Saveur Sans Round';
+  src: url('/fonts/Saveur-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Saveur Sans Round';
+  src: url('/fonts/Saveur-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Saveur Sans Round';
+  src: url('/fonts/Saveur-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

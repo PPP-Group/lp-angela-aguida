@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.angelaaguidaportella.com.br/sitemap.xml

@@ -1,0 +1,229 @@
+/* ============================================================================
+   NAV
+   ========================================================================== */
+
+.marca {
+  display: block;
+}
+
+.marca svg {
+  height: var(--marca-altura, 2rem);
+  width: auto;
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  transition: background-color 0.3s var(--ease-saida), box-shadow 0.3s var(--ease-saida);
+}
+
+.nav[data-encolhida='sim'] {
+  background: color-mix(in srgb, var(--color-papel) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 1px 0 var(--color-papel-borda);
+}
+
+.nav__interior {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.nav__marca {
+  flex: none;
+  line-height: 0;
+}
+
+.nav__links {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__links a {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-tinta);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav__links a:hover {
+  background: var(--color-papel-fundo);
+}
+
+/* Cruz e não magenta: o rótulo tem 15px, e branco sobre magenta daria
+   3,6:1 nesse corpo. */
+.nav__links a[aria-current='true'] {
+  background: var(--color-cruz);
+  color: #fff;
+}
+
+.nav__acoes {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Modo calmo ---------- */
+.nav__calmo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  border: 2px solid var(--color-papel-borda);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-tinta-fraca);
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.nav__calmo-bolha {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--grad-marca);
+  box-shadow: inset 0 0 0 3px #fff;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.nav__calmo[aria-pressed='true'] {
+  border-color: var(--color-azul);
+  color: var(--color-azul);
+}
+
+.nav__calmo[aria-pressed='true'] .nav__calmo-bolha {
+  background: var(--color-azul);
+  box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--color-azul);
+}
+
+/* Selo, não link: mostra o número sem prometer clique. */
+.nav__voto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  border-radius: 999px;
+  background: var(--color-magenta);
+  color: #fff;
+  font-family: var(--font-marca);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Gatilho do celular ---------- */
+.nav__gatilho {
+  display: none;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 2px solid var(--color-papel-borda);
+  border-radius: 999px;
+  background: #fff;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__gatilho span {
+  position: relative;
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-azul);
+  transition: background-color 0.15s;
+}
+
+.nav__gatilho span::before,
+.nav__gatilho span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-azul);
+  transition: translate 0.2s var(--ease-saida), rotate 0.2s var(--ease-saida);
+}
+
+.nav__gatilho span::before {
+  translate: 0 -0.38rem;
+}
+
+.nav__gatilho span::after {
+  translate: 0 0.38rem;
+}
+
+.nav__gatilho span[data-aberto='sim'] {
+  background: transparent;
+}
+
+.nav__gatilho span[data-aberto='sim']::before {
+  translate: 0 0;
+  rotate: 45deg;
+}
+
+.nav__gatilho span[data-aberto='sim']::after {
+  translate: 0 0;
+  rotate: -45deg;
+}
+
+@media (max-width: 74rem) {
+  .nav__calmo-texto {
+    display: none;
+  }
+
+  .nav__calmo {
+    padding: 0.4rem;
+    width: 2.75rem;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 62rem) {
+  .nav__gatilho {
+    display: inline-flex;
+  }
+
+  .nav__links {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--color-papel);
+    border-bottom: 2px solid var(--color-papel-borda);
+    padding: 0.6rem 1rem 1.2rem;
+    display: none;
+  }
+
+  .nav__links[data-aberto='sim'] {
+    display: block;
+  }
+
+  .nav__links ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.1rem;
+  }
+
+  .nav__links a {
+    padding: 0.85rem 1rem;
+    border-radius: var(--raio-pequeno);
+    font-size: 1.0625rem;
+  }
+}

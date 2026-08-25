@@ -1,0 +1,17 @@
+/* Folha-mestre. A ordem importa: tokens primeiro (é onde mora o @theme do
+   Tailwind e o @font-face), base depois, e então uma folha por seção. */
+@import './tokens.css';
+@import './base.css';
+
+@import './nav.css';
+@import './faixa.css';
+@import './hero.css';
+@import './quem.css';
+@import './numeros.css';
+@import './teamarr.css';
+@import './bandeiras.css';
+@import './leis.css';
+@import './propostas.css';
+@import './galeria.css';
+@import './apoiar.css';
+@import './rodape.css';

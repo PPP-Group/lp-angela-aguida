@@ -1,0 +1,124 @@
+/* ============================================================================
+   O QUE VIROU LEI
+   ----------------------------------------------------------------------------
+   Uma lista, e ela se parece com uma lista de propósito: aqui o trabalho é
+   provar, não impressionar. O número da lei ocupa a coluna da esquerda porque
+   é o que dá lastro à linha inteira.
+   ========================================================================== */
+
+.leis {
+  background: var(--grad-papel);
+}
+
+.leis__cabeca {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Filtro ---------- */
+.leis__filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.4rem;
+}
+
+.leis__aba {
+  min-height: 2.9rem;
+  padding: 0.5rem 1.15rem;
+  border: 2px solid var(--color-papel-borda);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-tinta);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.leis__aba:hover {
+  border-color: var(--color-rosa);
+}
+
+.leis__aba[aria-pressed='true'] {
+  background: var(--color-azul);
+  border-color: var(--color-azul);
+  color: #fff;
+}
+
+/* ---------- Lista ---------- */
+.leis__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--color-papel-borda);
+}
+
+.leis__item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 9rem;
+  gap: 1rem 1.8rem;
+  align-items: start;
+  padding: 1.7rem 0;
+  border-bottom: 2px solid var(--color-papel-borda);
+  animation: lei-entra 0.45s var(--ease-saida) backwards;
+  animation-delay: calc(var(--ordem) * 0.045s);
+}
+
+@keyframes lei-entra {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.7rem * var(--movimento)));
+  }
+}
+
+.leis__id {
+  margin: 0;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--color-cruz);
+  font-variant-numeric: tabular-nums;
+}
+
+.leis__titulo {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  color: var(--color-azul);
+}
+
+.leis__texto {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-tinta);
+}
+
+.leis__area {
+  margin: 0;
+  justify-self: end;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--color-papel-fundo);
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-azul);
+  white-space: nowrap;
+}
+
+@media (max-width: 58rem) {
+  .leis__item {
+    grid-template-columns: 1fr auto;
+    gap: 0.7rem 1rem;
+  }
+
+  .leis__corpo {
+    grid-column: 1 / -1;
+  }
+
+  .leis__area {
+    justify-self: end;
+  }
+}

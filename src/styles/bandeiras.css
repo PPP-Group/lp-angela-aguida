@@ -1,0 +1,136 @@
+/* ============================================================================
+   BANDEIRAS
+   ----------------------------------------------------------------------------
+   A grade se sobrepõe: cada cartão avança sobre o vizinho e, na área comum,
+   o multiply devolve o #B300B0 do logotipo. É a assinatura da marca operando
+   em escala de layout, e não como enfeite aplicado por cima.
+   ========================================================================== */
+
+.bandeiras {
+  background: var(--color-papel);
+}
+
+.bandeiras__cabeca {
+  max-width: 48rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.bandeiras__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  isolation: isolate;
+}
+
+/* O multiply fica na chapa de cor, nunca no cartão inteiro: se o cartão
+   inteiro blendasse, o texto branco multiplicaria junto e sumiria em cima do
+   vizinho — branco multiplicado por magenta é magenta. A chapa é um ::before,
+   e o conteúdo passa por cima dela, opaco. */
+.bandeiras__item {
+  display: grid;
+  color: #fff;
+  transition: translate 0.3s var(--ease-saida);
+}
+
+/* Chapa e conteúdo dividem a mesma célula. Empilhar por grid evita dar
+   `position` ao cartão — e é isso que mantém o multiply enxergando o vizinho. */
+.bandeiras__chapa,
+.bandeiras__conteudo {
+  grid-area: 1 / 1;
+}
+
+.bandeiras__chapa {
+  border-radius: var(--raio);
+  background: var(--chapa);
+  mix-blend-mode: multiply;
+}
+
+/* A chapa cria contexto de empilhamento por causa do blend, e por isso é
+   pintada depois do conteúdo. O `z-index` devolve o texto para cima dela. */
+.bandeiras__conteudo {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+/* A sobreposição: cada cartão come 2,5rem do vizinho, nos dois eixos. Menos
+   do que isso e o cruzamento vira uma linha fina que ninguém enxerga — e a
+   assinatura da marca deixa de ser lida. */
+.bandeiras__item:not(:nth-child(3n + 1)) {
+  margin-left: -2.5rem;
+}
+
+.bandeiras__item:nth-child(n + 4) {
+  margin-top: -2.5rem;
+}
+
+/* Duas cores só. O tabuleiro faz com que toda vizinhança seja cruz × azul, e
+   o multiply devolve sempre a mesma terceira cor — que é o argumento inteiro
+   da seção posto em imagem: onde dois se encontram, aparece um terceiro.
+
+   Cruz e não magenta porque estes cartões têm parágrafo dentro: branco sobre
+   magenta dá 3,6:1. */
+.bandeiras__item--cruz {
+  --chapa: var(--color-cruz);
+}
+
+.bandeiras__item--azul {
+  --chapa: var(--color-azul);
+}
+
+.bandeiras__item:hover {
+  translate: 0 calc(-0.4rem * var(--movimento));
+}
+
+.bandeiras__nome {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  color: inherit;
+}
+
+.bandeiras__resumo {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, #fff 93%, transparent);
+}
+
+@media (max-width: 62rem) {
+  .bandeiras__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bandeiras__item:not(:nth-child(3n + 1)) {
+    margin-left: 0;
+  }
+
+  .bandeiras__item:nth-child(n + 4) {
+    margin-top: 0;
+  }
+
+  .bandeiras__item:not(:nth-child(2n + 1)) {
+    margin-left: -1rem;
+  }
+
+  .bandeiras__item:nth-child(n + 3) {
+    margin-top: -1rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .bandeiras__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .bandeiras__item,
+  .bandeiras__item:not(:nth-child(2n + 1)),
+  .bandeiras__item:not(:nth-child(3n + 1)) {
+    margin-left: 0;
+  }
+
+  .bandeiras__item:nth-child(n + 2) {
+    margin-top: -1rem;
+  }
+}

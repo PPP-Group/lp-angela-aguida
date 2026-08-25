@@ -1,0 +1,22 @@
+# ==============================================================================
+# NIXPACKS
+# ------------------------------------------------------------------------------
+# NIXPACKS_SPA_CADDY = 'false' impede que o Nixpacks suba o Caddy interno, que
+# serviria a raiz do projeto (/app) em vez do dist/ — o sintoma é uma tela em
+# branco depois de um deploy que a plataforma marca como bem-sucedido.
+#
+# NPM_CONFIG_PRODUCTION = 'false' é necessário porque o Vite e o plugin do
+# Tailwind vivem em devDependencies e são justamente o que constrói o site.
+# ==============================================================================
+
+[variables]
+NODE_ENV = 'production'
+NPM_CONFIG_PRODUCTION = 'false'
+CI = 'true'
+NIXPACKS_SPA_CADDY = 'false'
+
+[phases.build]
+cmds = ['npm run build']
+
+[start]
+cmd = 'node server.js'

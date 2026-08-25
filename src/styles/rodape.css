@@ -1,0 +1,120 @@
+/* ============================================================================
+   RODAPÉ
+   ----------------------------------------------------------------------------
+   Fecha no azul mais fundo da paleta. O slogan em corpo de cartaz e, logo
+   abaixo, a linha legal — a campanha assinando o que disse.
+   ========================================================================== */
+
+.rodape {
+  padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+  background: var(--color-noite);
+  color: #fff;
+}
+
+.rodape__grito {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-magenta);
+}
+
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid color-mix(in srgb, #fff 22%, transparent);
+}
+
+.rodape__contato {
+  display: grid;
+  gap: 0.4rem;
+  text-align: right;
+}
+
+.rodape__contato a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration-color: var(--color-magenta);
+}
+
+.rodape__contato a:hover {
+  color: var(--color-magenta-claro);
+}
+
+.rodape__legal {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, #fff 72%, transparent);
+}
+
+.rodape__legal p {
+  margin: 0 0 0.35rem;
+}
+
+.rodape__aviso {
+  margin-top: 0.9rem;
+  max-width: 46rem;
+  color: color-mix(in srgb, #fff 58%, transparent);
+}
+
+/* ============================================================================
+   BARRA DE COMPARTILHAR (só no celular)
+   ========================================================================== */
+
+.compartilhar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 90;
+  display: none;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-papel) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 2px solid var(--color-papel-borda);
+  translate: 0 110%;
+  transition: translate 0.3s var(--ease-saida);
+}
+
+.compartilhar[data-mostrar='sim'] {
+  translate: 0 0;
+}
+
+/* 20px em negrito: é o corpo que faz o branco sobre magenta passar como
+   texto grande. É o único botão da barra agora — o "como votar" saiu com a
+   urna. */
+.compartilhar__zap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.25rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-magenta);
+  color: #fff;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+@media (max-width: 62rem) {
+  .compartilhar {
+    display: flex;
+  }
+
+  .rodape {
+    padding-bottom: 6.5rem;
+  }
+
+  .rodape__contato {
+    text-align: left;
+  }
+}

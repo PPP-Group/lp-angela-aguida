@@ -1,0 +1,158 @@
+/* ============================================================================
+   TEAMARR
+   ----------------------------------------------------------------------------
+   O único painel de cor cheia com título em corpo de cartaz. É a hierarquia
+   dizendo, sem escrever, qual é a coisa mais importante da página.
+   ========================================================================== */
+
+/* Painel na cor do cruzamento, e não no magenta puro: esta seção tem
+   parágrafo, endereço e horário dentro. Branco sobre magenta dá 3,6:1 e
+   reprova em texto corrido; sobre o #B300B0 dá 5,93:1. A luz magenta por
+   cima devolve o calor que o tom mais fundo tira. */
+.teamarr {
+  overflow: hidden;
+  background: var(--color-cruz);
+  color: #fff;
+}
+
+.teamarr__interior {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.8rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.teamarr__cabeca {
+  grid-column: 1 / 8;
+}
+
+.teamarr__titulo {
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+/* O eco da sobreposição fica em rosa sobre o magenta, e o cruzamento devolve
+   o mesmo tom das letras do logotipo. */
+.teamarr__titulo.sobrepor::before {
+  color: var(--color-azul);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.teamarr__linha-fina {
+  margin: 1rem 0 0;
+  font-family: var(--font-texto);
+  font-size: var(--text-medio);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.teamarr__corpo {
+  grid-column: 8 / 13;
+  align-self: end;
+  font-size: var(--text-corpo);
+  line-height: 1.65;
+  color: #fff;
+}
+
+/* ---------- Antes e depois ---------- */
+.teamarr__crescimento {
+  grid-column: 1 / 8;
+  display: grid;
+  gap: 1.8rem;
+}
+
+.teamarr__barra-rotulo {
+  margin: 0 0 0.7rem;
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.teamarr__barra-trilho {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.teamarr__barra-antes,
+.teamarr__barra-depois {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.9rem;
+  padding-inline: 0.9rem;
+  border-radius: 0.7rem;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.teamarr__barra-antes {
+  width: max(6.5rem, var(--largura));
+  background: color-mix(in srgb, #fff 26%, transparent);
+  color: #fff;
+}
+
+.teamarr__barra-depois {
+  width: 100%;
+  background: #fff;
+  color: var(--color-cruz);
+}
+
+.teamarr__barra-nota {
+  margin: 0.7rem 0 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, #fff 88%, transparent);
+}
+
+/* ---------- Unidades ---------- */
+.teamarr__unidades {
+  grid-column: 8 / 13;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teamarr__unidades li {
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--raio-pequeno);
+  background: color-mix(in srgb, #fff 16%, transparent);
+  border: 2px solid color-mix(in srgb, #fff 34%, transparent);
+}
+
+.teamarr__unidades h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.teamarr__endereco {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.teamarr__horario {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, #fff 88%, transparent);
+}
+
+@media (max-width: 62rem) {
+  .teamarr__cabeca,
+  .teamarr__corpo,
+  .teamarr__crescimento,
+  .teamarr__unidades {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,396 @@
+/* ============================================================================
+   BASE
+   ----------------------------------------------------------------------------
+   Reset curto, tipografia de leitura e as peças que aparecem em toda seção:
+   a tarja, o título-cartaz, a caixa de limite e os botões.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- A seleção de texto ----------
+   O padrão do navegador é um azul genérico que não é o azul da marca. Aqui a
+   seleção fica no mesmo cruzamento que pinta a barra de rolagem e os cartões
+   das causas — branco sobre #B300B0 dá 5,93:1, o suficiente para qualquer
+   corpo de texto que alguém for selecionar. */
+::selection {
+  background: var(--color-cruz);
+  color: #fff;
+}
+
+/* ---------- A barra de rolagem ----------
+   A padrão é cinza de sistema e destoa de uma página que não tem cinza nenhum.
+   Aqui ela vira parte da identidade: trilho no rosa do papel, polegar no tom
+   do cruzamento — o mesmo #B300B0 que o logotipo produz — e magenta quando a
+   mão está em cima.
+
+   Os dois caminhos existem porque nenhum sozinho cobre o parque:
+   `scrollbar-color` é o padrão e vence onde é entendido (Firefox, Chrome 121+,
+   Safari 18.2+) — nesses, a barra fica na largura nativa, só que nas cores da
+   campanha. Onde ele não existe, o bloco `::-webkit-scrollbar` assume e desenha
+   a mesma coisa à mão. Chrome ignora o bloco quando aplica o padrão, e é por
+   isso que a largura declarada lá embaixo não vale em todo lugar: ela é o
+   plano B, não o desenho principal. */
+html {
+  scrollbar-color: var(--color-cruz) var(--color-papel-fundo);
+}
+
+::-webkit-scrollbar {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-papel-fundo);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-papel-fundo);
+  border-radius: 999px;
+  background: var(--color-cruz);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-magenta);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-papel-fundo);
+}
+
+body {
+  margin: 0;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  font-size: 1.125rem; /* 18px. Piso, não sugestão. */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-azul);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.09em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Foco visível, sempre ---------- */
+:where(a, button, [tabindex], input, summary):focus-visible {
+  outline: 3px solid var(--color-azul);
+  outline-offset: 3px;
+  border-radius: 0.3rem;
+}
+
+.sobre-cor :where(a, button, [tabindex]):focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Pular para o conteúdo ---------- */
+.pular {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--color-azul);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s var(--ease-saida);
+}
+
+.pular:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Estrutura ---------- */
+.secao {
+  position: relative;
+  padding-block: var(--espaco-secao);
+  scroll-margin-top: calc(var(--nav-altura) + 0.5rem);
+}
+
+.limite {
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .limite {
+    width: calc(100% - 2rem);
+  }
+}
+
+.leitura {
+  max-width: var(--largura-leitura);
+  font-size: var(--text-corpo);
+}
+
+/* ---------- A tarja ----------
+   O rótulo em caixa-alta que abre toda seção. */
+.tarja {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin: 0 0 1.1rem;
+  font-family: var(--font-texto);
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cruz);
+}
+
+.sobre-cor .tarja {
+  color: #fff;
+}
+
+/* ---------- Títulos ---------- */
+.titulo-secao {
+  font-size: var(--text-mega);
+  color: var(--color-azul);
+}
+
+.sobre-cor .titulo-secao {
+  color: #fff;
+}
+
+.linha-fina {
+  margin-top: 1.4rem;
+  max-width: 46rem;
+  font-size: var(--text-sub);
+  color: var(--color-tinta-fraca);
+}
+
+.sobre-cor .linha-fina {
+  color: var(--color-claro-fraco);
+}
+
+/* ---------- A sobreposição ----------
+   A assinatura da marca virou utilitário: o texto é duplicado por um ::before
+   deslocado e rosa, atrás das letras. É o mesmo gesto do logotipo, onde o "n"
+   e o "g" se cruzam — aqui o cruzamento fica escondido pela letra opaca da
+   frente, e o que sobra é a segunda chapa saindo por baixo. É assim que o
+   manual imprime os títulos. Onde o cruzamento precisa aparecer de verdade,
+   quem faz o trabalho é a grade das bandeiras. */
+.sobrepor {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.sobrepor::before {
+  content: attr(data-eco);
+  position: absolute;
+  inset: 0;
+  translate: 0.11em 0.055em;
+  color: var(--color-rosa);
+  mix-blend-mode: multiply;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem; /* alvo de toque generoso */
+  padding: 0.85rem 1.9rem;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  /* 20px em negrito conta como "texto grande" na WCAG, e é o que permite o
+     branco sobre magenta (3,6:1) no botão principal. Também é o corpo que
+     um dedo de 70 anos acerta sem tentar duas vezes. */
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--ease-saida),
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.botao--cheio {
+  background: var(--color-magenta);
+  border-color: var(--color-magenta);
+  color: #fff;
+}
+
+.botao--cheio:hover {
+  background: var(--color-cruz);
+  border-color: var(--color-cruz);
+  transform: translateY(calc(-2px * var(--movimento)));
+}
+
+.botao--vazado {
+  background: transparent;
+  border-color: var(--color-azul);
+  color: var(--color-azul);
+}
+
+.botao--vazado:hover {
+  background: var(--color-azul);
+  color: #fff;
+  transform: translateY(calc(-2px * var(--movimento)));
+}
+
+.sobre-cor .botao--cheio {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-azul);
+}
+
+.sobre-cor .botao--cheio:hover {
+  background: var(--color-papel);
+  border-color: var(--color-papel);
+}
+
+.sobre-cor .botao--vazado {
+  border-color: #fff;
+  color: #fff;
+}
+
+.sobre-cor .botao--vazado:hover {
+  background: #fff;
+  color: var(--color-azul);
+}
+
+/* ---------- Revelar na rolagem ---------- */
+.revelar {
+  opacity: 0;
+  translate: 0 calc(1.4rem * var(--movimento));
+  transition:
+    opacity 0.6s var(--ease-saida),
+    translate 0.6s var(--ease-saida);
+}
+
+.revelar[data-visivel='sim'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Grão ----------
+   A textura das peças impressas. Some no modo calmo. */
+.grao::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)' opacity='.42'/%3E%3C/svg%3E");
+}
+
+/* ============================================================================
+   MODO CALMO
+   ----------------------------------------------------------------------------
+   O botão no menu. Corta movimento, tira o grão, achata os degradês e sobe o
+   contraste. Existe porque a obra da vida da deputada é um centro de
+   acolhimento a pessoas autistas — uma página que pisca e desliza contradiz
+   isso. Vale também para quem já tem `prefers-reduced-motion` ligado.
+   ========================================================================== */
+
+html[data-calmo='sim'] {
+  --movimento: 0;
+}
+
+html[data-calmo='sim'] *,
+html[data-calmo='sim'] *::before,
+html[data-calmo='sim'] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-calmo='sim'] .grao::after,
+html[data-calmo='sim'] .luz {
+  display: none;
+}
+
+html[data-calmo='sim'] .revelar {
+  opacity: 1;
+  translate: none;
+}
+
+html[data-calmo='sim'] .sobrepor::before {
+  display: none;
+}
+
+html[data-calmo='sim'] body {
+  background: #fffafd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --movimento: 0;
+  }
+
+  .revelar {
+    opacity: 1;
+    translate: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

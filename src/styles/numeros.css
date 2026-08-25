@@ -1,0 +1,82 @@
+/* ============================================================================
+   NÚMEROS
+   ----------------------------------------------------------------------------
+   Painel azul. Aqui a página baixa a voz e mostra documento.
+   ========================================================================== */
+
+.numeros {
+  background: var(--color-azul);
+  color: #fff;
+}
+
+.numeros__cabeca {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Três colunas fixas: são seis fichas, e `auto-fit` deixava cinco na
+   primeira fileira e uma órfã na segunda. */
+.numeros__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: color-mix(in srgb, #fff 22%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.numeros__item {
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background: var(--color-azul);
+}
+
+.numeros__valor {
+  display: flex;
+  align-items: baseline;
+  gap: 0.06em;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 7vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-magenta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O magenta puro sobre o azul dá contraste baixo para texto pequeno, mas aqui
+   o corpo é de cartaz — e é o único lugar do painel onde ele aparece. */
+.numeros__afixo {
+  font-size: 0.55em;
+}
+
+.numeros__rotulo {
+  margin: 0 0 0.55rem;
+  font-size: var(--text-sub);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.numeros__nota {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-claro-fraco);
+}
+
+@media (max-width: 64rem) {
+  .numeros__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .numeros__grade {
+    grid-template-columns: 1fr;
+  }
+}

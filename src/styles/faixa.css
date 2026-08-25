@@ -1,0 +1,106 @@
+/* ============================================================================
+   FAIXA ROLANTE
+   ========================================================================== */
+
+.faixa {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.9rem;
+  user-select: none;
+}
+
+.faixa--magenta {
+  background: var(--color-magenta);
+  color: #fff;
+}
+
+.faixa--azul {
+  background: var(--color-azul);
+  color: #fff;
+}
+
+.faixa--papel {
+  background: var(--color-papel-fundo);
+  color: var(--color-azul);
+}
+
+.faixa__trilho {
+  display: flex;
+  width: max-content;
+  animation: faixa-anda var(--duracao, 34s) linear infinite;
+}
+
+.faixa__turno {
+  display: flex;
+  flex: none;
+}
+
+.faixa__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding-right: 1.4rem;
+  font-family: var(--font-marca);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.faixa__ponto {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+@keyframes faixa-anda {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.faixa:hover .faixa__trilho {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   LUZ (grafismo)
+   ========================================================================== */
+
+.luz {
+  position: absolute;
+  z-index: 0;
+  width: clamp(28rem, 62vw, 62rem);
+  opacity: var(--opacidade, 0.9);
+  scale: var(--escala, 1);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.luz--direita {
+  top: -14%;
+  right: -22%;
+  rotate: 8deg;
+}
+
+.luz--esquerda {
+  bottom: -22%;
+  left: -26%;
+  rotate: -168deg;
+}
+
+.luz--topo {
+  top: -34%;
+  left: 22%;
+  rotate: 36deg;
+}
+
+/* No celular a luz ocupa quase a tela toda e passa a competir com o texto
+   em vez de ficar atrás dele. */
+@media (max-width: 48rem) {
+  .luz {
+    opacity: calc(var(--opacidade, 0.9) * 0.55);
+  }
+}
