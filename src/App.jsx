@@ -11,22 +11,32 @@ import { Rodape } from './components/Rodape.jsx'
 
 import { Hero } from './components/hero/Hero.jsx'
 import { Quem } from './components/quem/Quem.jsx'
-import { Numeros } from './components/numeros/Numeros.jsx'
-import { Teamarr } from './components/teamarr/Teamarr.jsx'
-import { Bandeiras } from './components/bandeiras/Bandeiras.jsx'
-import { Leis } from './components/leis/Leis.jsx'
-import { Propostas } from './components/propostas/Propostas.jsx'
+import { Trajetoria } from './components/trajetoria/Trajetoria.jsx'
 import { Galeria } from './components/galeria/Galeria.jsx'
+import { Videos } from './components/videos/Videos.jsx'
+import { Depoimentos } from './components/depoimentos/Depoimentos.jsx'
+import { Propostas } from './components/propostas/Propostas.jsx'
+import { Conquistas } from './components/conquistas/Conquistas.jsx'
+import { Teamarr } from './components/teamarr/Teamarr.jsx'
+import { Numeros } from './components/numeros/Numeros.jsx'
+import { Leis } from './components/leis/Leis.jsx'
+import { Bandeiras } from './components/bandeiras/Bandeiras.jsx'
+import { Contato } from './components/contato/Contato.jsx'
 import { Apoiar } from './components/apoiar/Apoiar.jsx'
 
-/* A ordem da página é a ordem de uma conversa de porta em porta:
+/* A ordem da página é a do briefing aprovado (seção 2, MAPA DA LANDING PAGE):
 
-     quem é você -> o que você já fez -> qual é a sua obra ->
-     no que você acredita -> o que virou papel -> o que vem agora ->
-     me mostra -> leva junto
+     INÍCIO -> SOBRE -> PROPOSTAS -> CONQUISTAS -> CONTATO -> RODAPÉ
 
-   A faixa rolante entra em toda troca de fundo. Ela é a emenda entre um
-   cartaz e o outro, e é o que impede a página de virar pilha de blocos. */
+   Cada uma das cinco âncoras do menu abre um bloco, e o bloco pode ter mais de
+   uma seção dentro:
+
+     SOBRE ....... biografia, linha do tempo, galeria, vídeos, depoimentos
+     CONQUISTAS .. as seis entregas, o TEAMARR, os números, as leis, as causas
+     CONTATO ..... formulário e canais, seguido do convite de repasse
+
+   A faixa rolante entra em toda troca de fundo. Ela é a emenda entre um cartaz
+   e o outro, e é o que impede a página de virar pilha de blocos. */
 export default function App() {
   const ids = useMemo(() => secoes.map((s) => s.id), [])
   const secaoAtiva = useSecaoAtiva(ids)
@@ -37,7 +47,7 @@ export default function App() {
 
   return (
     <>
-      <a className="pular" href="#quem">
+      <a className="pular" href="#sobre">
         Pular para o conteúdo
       </a>
 
@@ -48,25 +58,30 @@ export default function App() {
 
         {/* Do cartaz para o papel. */}
         <Faixa frases={faixas.slogan} variante="magenta" />
+
+        {/* SOBRE */}
         <Quem />
-
-        {/* Do papel para o azul, onde ficam as provas. */}
-        <Numeros />
-
-        {/* Do azul para o magenta: a obra da vida dela. */}
-        <Teamarr />
+        <Trajetoria />
+        <Galeria />
+        <Videos />
+        <Depoimentos />
 
         <Faixa frases={faixas.cuidado} variante="papel" velocidade={40} />
-        <Bandeiras />
 
-        <Leis />
-
-        {/* Da lista do que passou para o que ainda não. */}
+        {/* PROPOSTAS — painel azul. */}
         <Propostas />
 
-        <Faixa frases={faixas.numero} variante="magenta" velocidade={28} />
-        <Galeria />
+        {/* CONQUISTAS — a prova, do geral ao documento. */}
+        <Conquistas />
+        <Teamarr />
+        <Numeros />
+        <Leis />
+        <Bandeiras />
 
+        <Faixa frases={faixas.numero} variante="magenta" velocidade={28} />
+
+        {/* CONTATO / PARTICIPE */}
+        <Contato />
         <Apoiar />
       </main>
 

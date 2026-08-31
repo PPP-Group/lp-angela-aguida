@@ -14,9 +14,18 @@ export function Rodape() {
           <Marca variante="numeroBranca" altura="clamp(5rem, 12vw, 8rem)" />
 
           <div className="rodape__contato">
-            <a href={identidade.instagram} target="_blank" rel="noreferrer">
-              {identidade.arroba}
-            </a>
+            {[
+              [identidade.arroba, identidade.instagram],
+              ['Facebook', identidade.facebook],
+              ['YouTube', identidade.youtube],
+              ['TikTok', identidade.tiktok],
+            ]
+              .filter(([, url]) => url)
+              .map(([nome, url]) => (
+                <a key={nome} href={url} target="_blank" rel="noreferrer">
+                  {nome}
+                </a>
+              ))}
             <a href={`https://www.${identidade.dominio}/`}>{identidade.dominio}</a>
           </div>
         </div>
@@ -25,6 +34,10 @@ export function Rodape() {
           {rodape.legal.map((l) => (
             <p key={l}>{l}</p>
           ))}
+          {/* O disclaimer eleitoral só sai daqui quando o jurídico entregar a
+              redação. Enquanto `rodape.disclaimer` for vazio, nada é impresso —
+              texto legal inventado é pior do que texto legal ausente. */}
+          {rodape.disclaimer && <p className="rodape__disclaimer">{rodape.disclaimer}</p>}
           <p className="rodape__aviso">{rodape.aviso}</p>
         </div>
       </div>

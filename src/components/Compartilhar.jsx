@@ -30,16 +30,23 @@ export function Compartilhar() {
   const endereco = typeof window === 'undefined' ? `https://${identidade.dominio}/` : window.location.href
   const recado = `${apoiar.mensagem} ${endereco}`
 
+  /* Com o WhatsApp oficial no ar, o botão flutuante vira canal de contato — é o
+     que o briefing pede na seção 7. Sem ele, continua sendo o botão de repasse,
+     que é o que a página tem de mais útil para oferecer no lugar. */
+  const canal = identidade.whatsapp
+    ? { href: identidade.whatsapp, rotulo: 'Falar com a campanha' }
+    : { href: `https://wa.me/?text=${encodeURIComponent(recado)}`, rotulo: 'Mandar no WhatsApp' }
+
   return (
     <div className="compartilhar" data-mostrar={mostrar ? 'sim' : 'nao'} aria-hidden={!mostrar}>
       <a
         className="compartilhar__zap"
-        href={`https://wa.me/?text=${encodeURIComponent(recado)}`}
+        href={canal.href}
         target="_blank"
         rel="noreferrer"
         tabIndex={mostrar ? 0 : -1}
       >
-        Mandar no WhatsApp
+        {canal.rotulo}
       </a>
     </div>
   )

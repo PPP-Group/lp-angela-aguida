@@ -1,0 +1,80 @@
+/* ============================================================================
+   TRAJETÓRIA (linha do tempo)
+   ----------------------------------------------------------------------------
+   Fundo de papel recuado, para separar da biografia sem trocar de cor: as duas
+   seções são o mesmo bloco SOBRE, e uma barra magenta entre elas quebraria a
+   leitura no meio de um assunto só.
+
+   O fio é uma borda esquerda na lista; o ponto é um ::before em cada item. Sem
+   pseudo-elemento posicionado por pixel — o ponto acompanha o tamanho do texto
+   porque é medido em `em`.
+   ========================================================================== */
+
+.trajetoria {
+  background: var(--color-papel-fundo);
+}
+
+.trajetoria__cabeca {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.trajetoria__linha {
+  display: grid;
+  gap: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 0;
+  padding: 0 0 0 clamp(1.6rem, 4vw, 2.6rem);
+  border-left: 3px solid var(--color-papel-borda);
+  list-style: none;
+  counter-reset: marco;
+}
+
+.trajetoria__marco {
+  position: relative;
+}
+
+/* O ponto sobre o fio. `left` casa com o padding da lista mais a metade da
+   borda, então ele fica centrado no fio em qualquer largura. */
+.trajetoria__marco::before {
+  content: '';
+  position: absolute;
+  top: 0.42em;
+  left: calc(-1 * clamp(1.6rem, 4vw, 2.6rem) - 3px);
+  width: 0.85rem;
+  height: 0.85rem;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--color-cruz);
+}
+
+.trajetoria__rotulo {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-marca);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-azul);
+}
+
+.trajetoria__texto {
+  margin: 0;
+  max-width: 44rem;
+  font-size: var(--text-corpo);
+  color: var(--color-tinta-fraca);
+}
+
+/* A partir de duas colunas o fio deixa de ser uma coluna estreita e vira uma
+   régua: os marcos com ano ficam à direita do rótulo, e a leitura corre em
+   linha. Abaixo disso, tudo empilha. */
+@media (min-width: 62rem) {
+  .trajetoria__marco {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  .trajetoria__rotulo {
+    margin: 0;
+  }
+}

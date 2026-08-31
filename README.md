@@ -1,4 +1,4 @@
-# Ângela Águida Portella 11120 · landing page
+# Angela Águida Portella 11120 · landing page
 
 Campanha a Deputada Estadual por Roraima, 2026. **É pra todos. É pra já.**
 
@@ -13,7 +13,13 @@ npm run preview  # serve dist/ em http://localhost:4173
 
 ## De onde veio cada coisa
 
-Nada foi inventado. O material saiu de `Docs/` e da imprensa oficial da ALE-RR.
+Nada foi inventado. O conteúdo da página segue o briefing aprovado; o material
+visual saiu de `Docs/` e da imprensa oficial da ALE-RR.
+
+**Fonte primária do conteúdo:** `Landing_Page_Angela_Aguida_10-08-2026.docx`
+("BRIEFING DE CONTEÚDO PARA LANDING PAGE", v2.0). Ele traz a transcrição da
+página inteira — headline, biografia, marcos, eixos de proposta, cards de
+conquista, números, formulário e rodapé. É ele que manda em `src/data/campanha.js`.
 
 | No site                    | Origem                                                            |
 | -------------------------- | ----------------------------------------------------------------- |
@@ -24,7 +30,8 @@ Nada foi inventado. O material saiu de `Docs/` e da imprensa oficial da ALE-RR.
 | Grafismo de luz            | camada `Light` de `02. Peças/Bandeira com e sem foto.psd`          |
 | Imagem de compartilhamento | `perfurado.psd` achatado e recortado em 1200×630                   |
 | Fotos da galeria           | quadros dos vídeos de `Docs/Aprovados.zip`                         |
-| Biografia                  | perfil oficial na ALE-RR e Wikipédia                               |
+| Texto de todas as seções   | briefing de conteúdo de 10/08/2026 (transcrição da página)         |
+| Biografia                  | briefing, seção 4 ("Quem sou eu — versão pronta")                   |
 | Leis e projetos            | notícias da ALE-RR (uma fonte por item, em `src/data/campanha.js`) |
 | Números do TEAMARR         | notícias da ALE-RR de janeiro/2025 e março/2026                    |
 
@@ -100,6 +107,7 @@ src/
   data/campanha.js todo o texto da página, num arquivo só
   lib/             hooks: rolagem, revelar, contador, seção ativa, modo calmo
   styles/          tokens, base e uma folha por seção
+lib-contato.js     recebedor do formulário, usado pelo server.js e pelo dev
 scripts/
   shots.mjs        capturas por seção (desktop, mobile, calmo)
   estados.mjs      menu aberto, lupa da galeria
@@ -143,7 +151,7 @@ o build não subiu.
 
 ## Antes de publicar
 
-Seis pendências. As duas primeiras são bloqueantes.
+Nove pendências. As duas primeiras são bloqueantes.
 
 1. **Licença da Saveur Sans Round.** A fonte chegou no pacote da campanha dentro
    de um zip baixado de um agregador (`www.dfonts.org.url` veio junto). É fonte
@@ -160,11 +168,11 @@ Seis pendências. As duas primeiras são bloqueantes.
    especial para as crianças atendidas no TEAMARR. Não havendo, troque por
    fotos da produção. Os arquivos estão em `public/assets/galeria/`.
 
-3. **Propostas.** O bloco `propostas` em `src/data/campanha.js` foi **redigido
-   aqui**, a partir do histórico documentado da deputada. Não saiu de um
-   programa oficial — o pacote não trouxe nenhum. Cada compromisso aponta para
-   a lei ou o cargo que já existe, na linha "Base:". Revise com a campanha e
-   substitua pelo texto aprovado.
+3. **Canais oficiais.** `identidade.whatsapp`, `.facebook`, `.youtube` e
+   `.tiktok` em `src/data/campanha.js` estão vazios — o briefing os marca como
+   pendentes. Enquanto vazios, os botões e ícones correspondentes não são
+   renderizados, e o flutuante do celular segue como botão de repasse. Basta
+   colar as URLs para tudo aparecer.
 
 4. **Número de leis.** "Onze leis de autoria" veio do perfil da ALE-RR. A lista
    detalhada traz oito itens, os que têm número de lei ou de projeto
@@ -175,9 +183,31 @@ Seis pendências. As duas primeiras são bloqueantes.
    `identidade` em `src/data/campanha.js` usam `angelaaguidaportella.com.br` e
    o Instagram `@deputadaangelaaguida`. Confirme os dois.
 
-6. **Dados legais.** O rodapé lê de `rodape.legal`, em
-   `src/data/campanha.js`: `CNPJ 68.545.677/0001-49`, partido `PP`. Confira com
-   a prestação de contas antes de publicar.
+6. **Disclaimer eleitoral.** `rodape.disclaimer` em `src/data/campanha.js` está
+   vazio: o briefing marca a redação como pendente no jurídico da campanha.
+   Enquanto vazio, a linha não é impressa — texto legal inventado é pior do que
+   texto legal ausente. O CNPJ `68.545.677/0001-49` já está no rodapé.
+
+7. **Partido, federação e número.** O rodapé identifica
+   `União Brasil • Federação União Progressista (União Brasil + Progressistas)`,
+   como manda o checklist do briefing. Mas o número **11120** é prefixo do
+   Progressistas (11), não do União Brasil (44) — e o próprio briefing tem um
+   `44120` solto na lista de ativos do herói, que destoa de todo o resto do
+   documento. Confirme com a prestação de contas qual é a legenda de registro
+   antes de publicar, e ajuste `identidade.partido` e `rodape.legal`.
+
+8. **Vídeos e depoimentos.** Os três roteiros de vídeo estão em `videos.itens`
+   sem `url`, e `depoimentos.itens` está vazio. As duas seções só são montadas
+   quando houver dado — cole os links e as falas autorizadas para elas
+   aparecerem. Depoimento entra só com autorização de uso assinada.
+
+9. **Formulário de contato e LGPD.** O `POST /api/contato` grava cada envio em
+   `dados/contatos.jsonl` (configurável por `CONTATO_ARQUIVO`; aponte para um
+   volume persistente no EasyPanel). O arquivo guarda nome, município e contato
+   de eleitores: defina acesso restrito e prazo de retenção. O texto de
+   consentimento em `contato.formulario.consentimento` é **provisório** —
+   substitua pela redação do jurídico eleitoral antes de publicar. Havendo CRM,
+   troque `contato.formulario.endpoint` e desligue a gravação local.
 
 ---
 

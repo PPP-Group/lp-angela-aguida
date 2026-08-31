@@ -8,7 +8,7 @@ export function Quem() {
   const alvo = useRevelar()
 
   return (
-    <section className="secao quem" id="quem" ref={alvo}>
+    <section className="secao quem" id="sobre" ref={alvo}>
       <div className="limite quem__grade">
         <div className="quem__texto revelar">
           <p className="tarja">{quem.tarja}</p>
@@ -27,7 +27,7 @@ export function Quem() {
               src="/assets/angela-rosto.webp"
               width="900"
               height="855"
-              alt="Retrato de Ângela Águida Portella"
+              alt="Retrato de Angela Águida Portella"
               loading="lazy"
               decoding="async"
             />

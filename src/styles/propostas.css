@@ -16,15 +16,42 @@
   margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-/* Três colunas, como os números: são seis compromissos, e `auto-fit` fazia
-   quatro na primeira fileira e duas soltas na segunda. */
+/* São cinco eixos, e cinco não fecha grade de três nem de dois. Aqui os dois
+   primeiros ficam largos — são autismo e saúde da mulher, a propriedade de
+   pauta da campanha — e os três seguintes dividem a fileira de baixo. A
+   hierarquia do briefing vira hierarquia de área. */
 .propostas__grade {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.propostas__item:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.propostas__item:nth-child(n + 3) {
+  grid-column: span 2;
+}
+
+@media (max-width: 64rem) {
+  .propostas__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .propostas__item:nth-child(-n + 2),
+  .propostas__item:nth-child(n + 3) {
+    grid-column: span 1;
+  }
+
+  /* Com duas colunas sobra um cartão solto na última fileira. Ele ocupa a
+     linha inteira em vez de ficar meio vazio ao lado do nada. */
+  .propostas__item:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 64rem) {
@@ -36,6 +63,10 @@
 @media (max-width: 44rem) {
   .propostas__grade {
     grid-template-columns: 1fr;
+  }
+
+  .propostas__item:last-child {
+    grid-column: span 1;
   }
 }
 
@@ -60,22 +91,67 @@
   color: #fff;
 }
 
-.propostas__texto {
-  margin: 0 0 1.3rem;
+/* O mote do eixo. Uma linha, em Saveur, no magenta clareado — 4,89:1 sobre o
+   painel azul, que passa em corpo de rótulo. O magenta puro daria 3,06:1 e
+   reprovaria aqui. */
+.propostas__mote {
+  margin: 0 0 1.2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid color-mix(in srgb, #fff 22%, transparent);
+  font-family: var(--font-marca);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-magenta-claro);
+}
+
+/* Os compromissos. Marcador desenhado à mão para poder ficar na cor da marca e
+   alinhado com a primeira linha do texto — o `list-style` nativo não deixa. */
+.propostas__pontos {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.propostas__pontos li {
+  position: relative;
+  padding-left: 1.5rem;
   font-size: 1.0625rem;
-  line-height: 1.58;
+  line-height: 1.55;
   color: var(--color-claro-fraco);
 }
 
-/* A linha de lastro. Fica no rodapé do cartão, alinhada por baixo em todos os
-   cartões da fileira, porque é ela que se compara de um para o outro. */
-.propostas__base {
-  margin: auto 0 0;
-  padding-top: 1rem;
-  border-top: 2px solid color-mix(in srgb, #fff 22%, transparent);
-  font-size: var(--text-mini);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-magenta-claro);
+.propostas__pontos li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--color-magenta);
+}
+
+/* ---------- O fecho ----------
+   A frase do briefing que joga a leitura para as conquistas. Centrada e larga,
+   para funcionar como travessão entre os dois blocos da página. */
+.propostas__fecho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.propostas__chamada {
+  margin: 0;
+  max-width: 46rem;
+  font-family: var(--font-marca);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
 }

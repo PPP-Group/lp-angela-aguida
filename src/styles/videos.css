@@ -1,0 +1,99 @@
+/* ============================================================================
+   VÍDEOS E DEPOIMENTOS
+   ----------------------------------------------------------------------------
+   As duas seções só existem quando há dado. Ficam na mesma folha porque
+   compartilham a mesma grade e o mesmo lugar na página: dentro do bloco SOBRE,
+   depois da galeria.
+   ========================================================================== */
+
+.videos {
+  background: var(--color-papel-fundo);
+}
+
+.videos__cabeca,
+.depoimentos__cabeca {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.videos__grade,
+.depoimentos__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 62rem) {
+  .videos__grade,
+  .depoimentos__grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* O quadro guarda a proporção 16:9 sem depender do iframe, que chega sem
+   dimensão própria. */
+.videos__quadro {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 2px solid var(--color-papel-borda);
+  background: var(--color-noite);
+}
+
+.videos__quadro iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videos__titulo {
+  margin: 1.1rem 0 0.4rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  color: var(--color-azul);
+}
+
+.videos__resumo {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-tinta-fraca);
+}
+
+/* ---------- Depoimentos ---------- */
+.depoimentos__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  border: 2px solid var(--color-papel-borda);
+  border-radius: var(--raio);
+  background: var(--color-papel-fundo);
+}
+
+.depoimentos__fala {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-marca);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-azul);
+}
+
+.depoimentos__autor {
+  display: grid;
+  gap: 0.2rem;
+  margin: auto 0 0;
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cruz);
+}
+
+.depoimentos__autor span {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-tinta-fraca);
+}

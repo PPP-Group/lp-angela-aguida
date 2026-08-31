@@ -41,7 +41,7 @@ export function Nav({ secaoAtiva, calmo, alternarCalmo }) {
   return (
     <header ref={barra} className="nav" data-encolhida={encolhida ? 'sim' : 'nao'}>
       <div className="limite nav__interior">
-        <a className="nav__marca" href="#topo" aria-label={`${identidade.nome}, ir para o topo`}>
+        <a className="nav__marca" href="#inicio" aria-label={`${identidade.nome}, ir para o topo`}>
           <Marca variante="padrao" altura="2.1rem" />
         </a>
 

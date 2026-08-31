@@ -33,7 +33,7 @@ export function Numeros() {
 
         <ul className="numeros__grade">
           {numeros.itens.map((item) => (
-            <Ficha item={item} key={item.rotulo} />
+            <Ficha item={item} key={`${item.valor}-${item.rotulo}`} />
           ))}
         </ul>
       </div>

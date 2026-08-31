@@ -34,7 +34,7 @@ export function Marca({ variante = 'padrao', altura, className = '', titulo }) {
       className={`marca ${className}`}
       style={altura ? { '--marca-altura': altura } : undefined}
       role="img"
-      aria-label={titulo ?? 'Deputada Estadual Ângela Águida Portella'}
+      aria-label={titulo ?? 'Deputada Estadual Angela Águida Portella'}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   )

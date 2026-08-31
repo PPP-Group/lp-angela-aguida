@@ -1,0 +1,208 @@
+/* ============================================================================
+   CONTATO / PARTICIPE
+   ----------------------------------------------------------------------------
+   Duas colunas: à esquerda o convite e os canais, à direita o formulário em
+   caixa de papel recuado. Em tela estreita empilha, e o formulário vem depois
+   do convite — ninguém preenche antes de saber para quê.
+
+   Os campos têm 3,25rem de altura e 18px de corpo. É maior do que o padrão de
+   formulário na web, e é de propósito: metade do eleitorado desta candidatura
+   preenche isso no celular, com o polegar, e boa parte tem mais de 60 anos.
+   ========================================================================== */
+
+.contato {
+  background: var(--grad-papel);
+}
+
+.contato__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 62rem) {
+  .contato__grade {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+/* ---------- Coluna do convite ---------- */
+.contato__canais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contato__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- A caixa do formulário ---------- */
+.contato__caixa {
+  padding: clamp(1.6rem, 3.5vw, 2.6rem);
+  border: 2px solid var(--color-papel-borda);
+  border-radius: var(--raio);
+  background: var(--color-papel);
+}
+
+.contato__caixa-titulo {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--color-azul);
+}
+
+.contato__form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.contato__par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 30rem) {
+  .contato__par {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Campos ----------
+   `.campo` é um <p> com rótulo e controle dentro. O rótulo fica sempre visível
+   e acima: placeholder como rótulo some no primeiro caractere e deixa quem
+   voltou ao formulário sem saber o que aquele campo era. */
+.campo {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.campo label {
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cruz);
+}
+
+.campo input[type='text'],
+.campo input[type='tel'],
+.campo input[type='email'],
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-papel-borda);
+  border-radius: var(--raio-pequeno);
+  background: #fff;
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  font-size: 1.0625rem;
+  transition: border-color 0.2s;
+}
+
+.campo textarea {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.campo :is(input, select, textarea):hover {
+  border-color: var(--color-magenta-claro);
+}
+
+.campo :is(input, select, textarea):focus-visible {
+  border-color: var(--color-azul);
+}
+
+/* O <select> nativo desenha a seta com a cor do sistema. Aqui ela vira parte
+   da identidade, desenhada em SVG inline na cor do cruzamento. */
+.campo select {
+  appearance: none;
+  padding-right: 2.8rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23B300B0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 0.85rem;
+}
+
+.campo__dica {
+  margin: -0.5rem 0 0;
+  font-size: var(--text-mini);
+  color: var(--color-tinta-fraca);
+}
+
+/* ---------- Caixas de seleção ----------
+   Alvo de toque de 1,5rem, alinhado pelo topo do texto e não pelo centro, para
+   que rótulo de duas linhas não empurre a caixa para o meio. */
+.campo--caixa {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.8rem;
+}
+
+.campo--caixa input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--color-cruz);
+}
+
+.campo--caixa label {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-tinta);
+  line-height: 1.45;
+}
+
+.contato__form .botao {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+
+/* O aviso de erro usa a mesma linguagem dos campos: caixa de 2px, raio pequeno.
+   A cor da borda é a única diferença — é o que faz o olho voltar para ele sem
+   que a mensagem vire um bloco estranho no meio do formulário. */
+.contato__aviso {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--color-magenta);
+  border-radius: var(--raio-pequeno);
+  background: var(--color-papel-fundo);
+  font-size: 1rem;
+  color: var(--color-tinta);
+}
+
+/* ---------- Confirmação ---------- */
+.contato__feito {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.contato__feito-frase {
+  margin: 0;
+  font-family: var(--font-marca);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-azul);
+}

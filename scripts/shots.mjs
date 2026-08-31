@@ -37,7 +37,7 @@ async function abrir(largura, altura) {
   return pagina
 }
 
-const SECOES = ['topo', 'quem', 'numeros', 'teamarr', 'bandeiras', 'leis', 'propostas', 'galeria', 'apoiar']
+const SECOES = ['inicio', 'sobre', 'trajetoria', 'galeria', 'propostas', 'conquistas', 'teamarr', 'numeros', 'leis', 'bandeiras', 'contato', 'apoiar']
 
 async function percorrer(pagina, prefixo) {
   for (const [i, id] of SECOES.entries()) {

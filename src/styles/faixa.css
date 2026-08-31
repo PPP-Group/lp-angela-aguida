@@ -77,23 +77,45 @@
   scale: var(--escala, 1);
   pointer-events: none;
   mix-blend-mode: multiply;
+
+  /* Duas coisas do arquivo apareciam como corte reto no fundo.
+     A primeira é a borda do bitmap: ele é um retângulo, e a rotação transforma
+     essa borda numa diagonal atravessando a tela. A segunda, e a que mais
+     incomodava, é o próprio desenho — o feixe afunila até uma ponta, e a ponta
+     terminava no meio do papel com dois lados retos.
+
+     O degradê horizontal dissolve as laterais do retângulo. O vertical apaga o
+     terço de baixo, que é onde fica a ponta: sobra só a parte larga do feixe,
+     que já entra difusa. As duas máscaras se cruzam com `intersect`, e valem
+     no espaço do próprio elemento — por isso servem também para a luz virada
+     de cabeça para baixo, onde a ponta continua embaixo no bitmap. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 26%, rgb(0 0 0 / 0.35) 58%, transparent 80%),
+    linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 26%, rgb(0 0 0 / 0.35) 58%, transparent 80%),
+    linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
+/* Encostadas na lateral: o corpo largo do feixe fica quase todo fora da
+   janela e só o degradê entra. */
 .luz--direita {
-  top: -14%;
-  right: -22%;
+  top: -6%;
+  right: -36%;
   rotate: 8deg;
 }
 
 .luz--esquerda {
-  bottom: -22%;
-  left: -26%;
+  bottom: -8%;
+  left: -40%;
   rotate: -168deg;
 }
 
 .luz--topo {
-  top: -34%;
-  left: 22%;
+  top: -30%;
+  left: 18%;
   rotate: 36deg;
 }
 
@@ -101,6 +123,18 @@
    em vez de ficar atrás dele. */
 @media (max-width: 48rem) {
   .luz {
+    /* O piso de 28rem é mais largo que o próprio celular: a luz cobria a tela
+       inteira e o miolo do feixe, com seus dois lados retos, ficava por cima
+       do texto. Aqui ela volta a ser uma faixa na borda. */
+    width: clamp(17rem, 78vw, 28rem);
     opacity: calc(var(--opacidade, 0.9) * 0.55);
+  }
+
+  .luz--direita {
+    right: -44%;
+  }
+
+  .luz--esquerda {
+    left: -48%;
   }
 }

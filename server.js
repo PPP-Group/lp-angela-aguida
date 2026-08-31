@@ -9,9 +9,16 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createGzip } from 'node:zlib'
+import { arquivoPadrao, receber } from './lib-contato.js'
 
-const RAIZ = join(fileURLToPath(new URL('.', import.meta.url)), 'dist')
+const AQUI = fileURLToPath(new URL('.', import.meta.url))
+const RAIZ = join(AQUI, 'dist')
 const PORTA = process.env.PORT || 3000
+
+/* Onde os envios do formulário de contato são gravados. Aponte
+   CONTATO_ARQUIVO para um volume persistente — no EasyPanel o diretório do app
+   é recriado a cada deploy. Detalhes e a nota de LGPD ficam em lib-contato.js. */
+const CONTATO_ARQUIVO = arquivoPadrao(AQUI)
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
@@ -32,6 +39,12 @@ const COMPRIME = new Set(['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt
 
 createServer((req, res) => {
   const caminho = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+
+  if (caminho === '/api/contato') {
+    receber(req, res, CONTATO_ARQUIVO)
+    return
+  }
+
   let arquivo = join(RAIZ, normalize(caminho))
 
   /* A única defesa contra `../` que importa: depois de normalizar e juntar, o

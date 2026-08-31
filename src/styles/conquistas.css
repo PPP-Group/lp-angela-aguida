@@ -1,0 +1,77 @@
+/* ============================================================================
+   CONQUISTAS
+   ----------------------------------------------------------------------------
+   Papel. A seção abre o bloco de provas e vem logo depois do painel azul das
+   propostas — se ela também fosse painel, a página encadearia dois blocos de
+   cor e o olho perderia a divisão entre o que se promete e o que já existe.
+
+   Os cartões usam o recuo do papel, e não sombra: esta identidade não tem
+   sombra em lugar nenhum, tem sobreposição.
+   ========================================================================== */
+
+.conquistas__cabeca {
+  max-width: 52rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.conquistas__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 64rem) {
+  .conquistas__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .conquistas__grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.conquistas__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  border: 2px solid var(--color-papel-borda);
+  border-radius: var(--raio);
+  background: var(--color-papel-fundo);
+  transition:
+    border-color 0.25s,
+    translate 0.25s var(--ease-saida);
+}
+
+.conquistas__item:hover {
+  border-color: var(--color-magenta);
+  translate: 0 calc(-3px * var(--movimento));
+}
+
+/* A etiqueta do eixo. Mesmo papel da tarja, em corpo menor: diz de qual
+   proposta aquele resultado é a prova. */
+.conquistas__eixo {
+  margin: 0 0 0.9rem;
+  font-size: var(--text-mini);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cruz);
+}
+
+.conquistas__titulo {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: var(--color-azul);
+}
+
+.conquistas__texto {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: var(--color-tinta-fraca);
+}
